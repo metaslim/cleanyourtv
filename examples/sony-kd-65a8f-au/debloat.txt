@@ -1,0 +1,37 @@
+# Sony KD-65A8F OLED (BRAVIA 4K GB ATV3, Android 9, build PTT1.190515.001.S54 / 672201, Australia). Disabled, never uninstalled.
+# Apply: TV_HOST=<tv ip> tools/disable.sh examples/sony-kd-65a8f-au/debloat.txt
+# Undo:  TV_HOST=<tv ip> tools/restore.sh examples/sony-kd-65a8f-au/debloat.txt
+# Close ADB when done: switch USB debugging off, reboot, then tools/adb-closed.py <tv ip> must report 5555 closed.
+# Kept on purpose: Netflix, Prime Video, voice, Chromecast, screen mirroring, firmware updates
+# (bivlinfo, systemupdate), phone remote, HDMI/tuner (com.sony.dtv.tvx), screensaver (backdrop),
+# the OLED panel-care app com.sony.dtv.panelsettings, and com.sony.dtv.b2b.vendorprotocol
+# (the SDDP broadcaster a Control4 controller discovers the TV with).
+
+# ACR viewing tracker
+tv.samba.ssm
+
+# Sony and Google content, promos, recommendations
+com.sony.dtv.sonyselect
+com.sony.dtv.discovery
+com.google.android.tvrecommendations
+android.autoinstalls.config.sony.bravia
+
+# Retail demo (Retail mode settings live in demosupport: pm enable it to reach that menu)
+com.sony.dtv.demomode
+com.sony.dtv.demosupport
+com.sony.dtv.multiscreendemo
+
+# Telemetry, remote support, feedback
+com.sony.dtv.da.service
+com.qterics.da.product
+com.sony.dtv.sonybugreportsys
+com.google.android.tv.bugreportsender
+com.google.android.feedback
+
+# Preloaded apps not used
+com.sony.dtv.customersupport
+com.sony.dtv.smarthelp
+com.sony.dtv.imanual
+com.google.android.youtube.tvmusic
+com.google.android.videos
+com.google.android.play.games

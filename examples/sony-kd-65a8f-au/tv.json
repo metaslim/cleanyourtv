@@ -1,0 +1,6 @@
+{
+  "tv": "Sony KD-65A8F OLED (BRAVIA 4K GB ATV3, build 672201, Australia)",
+  "os": "Android TV 9",
+  "brand": "Sony",
+  "notes": "Samba TV ACR, Sony Select/Discover, demo mode, Sony/Qterics remote-support agents, bug reporters; Netflix, Prime Video, Chromecast, mirroring, firmware updates and the OLED panel-care app kept on purpose. See [README](sony-kd-65a8f-au/README.md) for the standby and Wi-Fi notes."
+}

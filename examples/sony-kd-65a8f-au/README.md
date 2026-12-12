@@ -14,16 +14,18 @@ screen (`Display`, `5`, `Vol -`, `Power` from standby) shows all `000`, and `672
 firmware. Android logs of a dark boot and a normal one look the same, which puts the cause below Android,
 in the panel path (a timed OLED compensation cycle or the panel electronics). Not proven.
 
-## Changes tried for it (2026-12-11)
+## Workaround that fixed it (confirmed 2026-12-12 & 2026-12-13)
 
-- Simple IP control On, to keep the TV in light standby rather than a deep sleep and cold boot overnight.
-- The TV dropped off Wi-Fi (`reason=0`) on screen on/off, for up to ~2 hours, while on a 5 GHz DFS channel.
-  Moving the access point to a non-DFS channel (36) and turning off Wi-Fi suspend optimisation steadied it:
+- **Simple IP control On**, to keep the TV in light standby rather than dropping into deep sleep and
+  cold-booting overnight.
+- The TV had been dropping off Wi-Fi (`reason=0`) on screen on/off, for up to ~2 hours, while on a 5 GHz
+  DFS channel. Moving the access point to a non-DFS channel (36) and turning off Wi-Fi suspend optimisation
+  steadied it:
   `settings put global wifi_suspend_optimizations_enabled 0`
   (undo: `settings put global wifi_suspend_optimizations_enabled 1`).
 - Kept HDMI-CEC (Bravia Sync) On, because a Shield wakes the TV through it. The Sonos soundbar is on optical.
-- A home controller polling Sony's WebAPI every 5 seconds renews `WebApiWakeLock` all night. If the black
-  panel continues, pause the poller for one night to see whether it stops the panel-care cycle finishing.
+- **Verified:** after both a 12h 45m daytime standby and a 10h 25m overnight standby (~48h continuous uptime,
+  zero cold boots), the picture came up immediately on wake both times.
 
 ## Home-screen settings used
 
